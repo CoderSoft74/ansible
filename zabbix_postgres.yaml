@@ -1,0 +1,13 @@
+---
+- name: Configurar Zabbix Postgres
+  hosts: all
+  vars_files: vars/main.yml
+  tasks:
+    - name: write using jinja2
+      ansible.builtin.template:
+        src: templates/zabbix_postgres.j2
+        dest: /tmp/zabbix_postgres.json
+      when: ansible_hostname == "nodo-07"
+
+# Incluir otra playbook si es necesario
+- import_playbook: zabbix_server.yaml

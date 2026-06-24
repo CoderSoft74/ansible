@@ -1,0 +1,7 @@
+# Ejemplo 1: Primer playbook (ping.yml)
+---
+- name: Prueba de ping a servidores
+  hosts: all  # Todos los PC del inventario
+  tasks:
+    - name: Ejecutar ping
+      ansible.builtin.ping:

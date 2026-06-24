@@ -1,0 +1,12 @@
+---
+- name: Configurar Zabbix Server
+  hosts: all
+  vars_files: vars/main.yml
+  tasks:
+    - name: write using jinja2
+      ansible.builtin.template:
+        src: templates/zabbix_server.j2
+        dest: /tmp/zabbix_server.json
+      when: ansible_hostname == "nodo-07"
+
+# Incluir otra playbook si es necesario

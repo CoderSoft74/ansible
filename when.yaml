@@ -1,0 +1,15 @@
+---
+- name: prueba con when. visualizar la fecha en los nodos
+  hosts: all
+
+  tasks:
+  - name: capturar fecha
+    shell:
+      cmd: date
+    register: fecha
+    when: ansible_os_family == "Debian"
+
+  - name: visualizar fecha
+    ansible.builtin.debug:
+      msg: "{{ fecha.stdout }}"
+    when: ansible_hostname == "nexus"

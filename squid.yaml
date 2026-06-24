@@ -1,0 +1,60 @@
+---
+# squid_restart_simple.yml
+# Versión simplificada para reinicio rápido
+
+- name: "Reinicio rápido de Squid"
+  hosts:  nodo237
+  become: yes
+
+  tasks:
+    - name: Verificar si squid esta instalado
+      command: dpkg -i | grep squid
+      register: squid_installed
+      ignore_errors: yes
+      changed_when: false
+
+    - name: Mostrar Estado de instalacion
+      debug:
+        msg:
+          - "squid esta instalado: {{ squid_installed.rc == 0 }}"
+          - "version encontrada: {{ squid_installed.stdout_lines | first  if squid_installed.rc == 0 else 'No Instalado' }}"
+      changed_when: false
+
+    - name: Actualizar cache de apt
+      apt:
+        update_cache: yes
+        cache_valid_time: 3000
+      when: ansible_os_family == "Debian"
+
+    - name: Instalar Squid
+      apt:
+        name: squid
+        state: present
+        update_cache: no
+      when:
+        - ansible_os_family == "Debian"
+        - squid_installed.rc != 0
+      register: squid_installation
+
+    - name: Iniciar y Habilitar servicio Squid
+      systemd:
+        name: squid
+        state: started
+        enable: yes
+      when: squid_installed.rc != 0
+
+    - name: veirifcar Estado del servicio
+      systemd:
+        name: squid
+      register: service_status
+
+    - name: Mostrar Informacion final
+      debug:
+        msg:
+          - "======RESUMEN DE INSTALCION DE SQUID======="
+          - "hosts: {{ansible_hostname}}"
+          - "Sistema: {{ansible_distribution}} {{ansible_distribution_version}}"
+          - "Squid Instalado: {{ 'Si' if squid_installed.rc == 0 else 'No Se instalo'}}"
+          - "Estado Servicio: {{service_status.status.ActiveState if service_status is defined else 'N/A'}}"
+          - "Puerto Predeterminado: 3128"
+          - "Configuracion: /etc/squid/squid.conf"

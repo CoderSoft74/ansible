@@ -1,0 +1,12 @@
+---
+- name: Verificar espacio en hdd
+  hosts: all
+
+  tasks: 
+    - name: verificar espacio disponible
+      shell: df -h /
+      register: disk_space
+
+    - name: mostrar espacio disponible
+      debug:
+        msg: "Espacio disponible en Hdd {{ disk_space.stdout }}"

@@ -1,0 +1,13 @@
+# Ejemplo 1: Primer playbook (ping.yml)
+---
+- name: Crear archivo  vacio
+  hosts: all  # Todos los PC del inventario
+  tasks:
+    - name: crear un archivo vacio
+      file:
+        path: "/tmp/chicho.txt"
+        state: "touch"
+    - name: borrar el archivo anterior
+      file:
+        path: "/tmp/chicho.txt"
+        state: "absent"

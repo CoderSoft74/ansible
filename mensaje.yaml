@@ -1,0 +1,10 @@
+---
+- name: muestra un mennsaje
+  hosts: all
+  tasks:
+    - name: ping a mis nodos
+      ansible.builtin.ping:
+
+    - name: Print mennsaje
+      ansible.builtin.debug:
+        msg: "Hola Mundo"
